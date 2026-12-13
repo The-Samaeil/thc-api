@@ -1,116 +1,92 @@
-# استقرار — از صفر تا لینک زنده
+# استقرار — THE HUMAN CODE (V22)
 
-**هدف:** لینک پابلیک با HTTPS، روی پلن رایگان.
-**پیش‌نیاز:** یک حساب GitHub، یک حساب Render، پروژهٔ Supabase موجود.
-
----
-
-## ۰. اول رازها را از گیت بیرون کن
-
-`supabase.json` و `LOGIN.md` در `.gitignore` هستند — بررسی شد. قبل از هر push:
-
-```bash
-cd human-code
-git status --porcelain | grep -E "supabase.json|LOGIN.md" && echo "STOP: secret staged" || echo "clean"
-```
-
-CI هم همین را چک می‌کند؛ اگر رمزی در تری باشد، بیلد قرمز می‌شود.
+> **وضعیت: زنده روی Railway.**
+> **https://thc-workspace-production.up.railway.app**
+> `GET /health` → `{"status":"ok","version":"2.2","mode":"cloud"}`
 
 ---
 
-## ۱. repo روی GitHub
+## ۱) لینک زنده
 
-```bash
-cd human-code
-git init
-git add -A
-git commit -m "workspace: public-ready"
-gh repo create thc-workspace --private --source=. --push
-```
+| چیز | مقدار |
+|---|---|
+| دامنه | `https://thc-workspace-production.up.railway.app` |
+| پروژه | `thc-workspace` (workspace: My Workspace) |
+| سرویس | `thc-workspace` · محیط `production` |
+| ریپو سورس روی Railway | آپلود مستقیم CLI (بدون گیت‌هاب) |
+| ورود ادمین | `samaeil@thehumancode.studio` / `Mehran@1385` |
+| Supabase Site URL | روی همان دامنه ست شده ✅ |
 
-خصوصی یا عمومی — فرقی در استقرار ندارد. خصوصی بهتر است تا وقتی آماده نیست.
+## ۲) چرا Railway و نه Render
 
----
+Render حتی برای پلن رایگان هم **کارت بانکی** می‌خواهد:
 
-## ۲. اسکیما را روی Supabase اجرا کن — قبل از دیپلوی
-
-`space/supabase_schema.sql` را در Supabase → SQL Editor بزن. تنها یکی نیست:
-جدول‌های برنامه، **و** باکت خصوصی `attachments` با سیاست‌هایش.
-
-اگر این را نزنی، سایت بالا می‌آید ولی **پیوست‌ها جایی برای رفتن ندارند**.
-خطا هم واضح نیست — فایل آپلود می‌شود و بعد ناپدید می‌شود.
-
----
-
-## ۳. روی Render
-
-1. **New → Blueprint** → repo را وصل کن → `render.yaml` خودش خوانده می‌شود.
-2. در بخش Environment دو متغیر را ست کن (از `space/supabase.json`):
-   - `SUPABASE_URL` = `https://yikweilofdiijnwcipdy.supabase.co`
-   - `SUPABASE_ANON_KEY` = همان کلید `anon` — **نه** `service_role`
-3. Deploy. اولین بیلد ~۲ دقیقه.
-4. آدرس می‌شود چیزی مثل `https://thc-workspace.onrender.com`.
-
-**مهم:** بعد از استقرار، در Supabase → Authentication → URL Configuration،
-`Site URL` را به همان آدرس تغییر بده. وگرنه ورود کار نمی‌کند.
-
----
-
-## ۴. بررسی سلامت
-
-```bash
-curl -s https://YOUR-URL.onrender.com/health | python3 -m json.tool
-```
-
-باید بدهد:
 ```json
-{"status": "ok", "version": "2.1", "mode": "cloud", "uptime_s": 12}
+{"message":"Payment information is required to complete this request.
+            To add a card, visit https://dashboard.render.com/billing"}
 ```
 
-اگر `mode: local` بود، یعنی متغیرهای Supabase نرسیده‌اند — در Render → Environment چک کن.
-
-بعد یک ورود واقعی با مرورگر. اگر کار کرد، تمام است.
-
----
-
-## ۵. دامنه (اختیاری، رایگان)
-
-در Render → Settings → Custom Domain. یک `CNAME` به آدرس Render بزن.
-بعد از آن، `Site URL` در Supabase را هم به دامنهٔ جدید عوض کن.
-
----
-
-## ۶. مانیتورینگ رایگان
-
-UptimeRobot → New Monitor → HTTP(s) → `https://YOUR-URL/health` → هر ۵ دقیقه.
-اگر ۴۰۱ یا ۵۰۰ برگشت، ایمیل می‌آید — قبل از اینکه کاربر بگوید.
-
-**نکته:** مانیتور کردن `/health` یعنی سرور نمی‌خوابد، پس cold start هم نداری.
-
----
-
-## ۷. محدودیت‌های پلن رایگان که باید بدانی
-
-| چیز | محدودیت | اثر |
-|---|---|---|
-| Render free | ۱۵ دقیقه بی‌استفاده → خواب | اولین بازدید ۳۰ ثانیه |
-| Render free | **دیسک با هر ری‌استارت پاک می‌شود** | پیوست‌ها در Supabase Storage‌اند، نه دیسک — وگرنه هر دیپلوی همه را می‌برد |
-| Supabase free | ۷ روز بی‌استفاده → pause | سایت ۵۰۳ می‌دهد |
-| Supabase free | ۵۰۰MB دیتابیس | ~۲٬۰۰۰ آیتم در هر مجموعه |
-| Supabase free | ۲ پروژه فعال | یکی همین، یکی ربات مشاوره |
-
-**راه‌حل رایگان برای هر دو:** UptimeRobot هر ۵ دقیقه `/health` را بزند.
-این هم Render را بیدار نگه می‌دارد، هم Supabase را (چون `/health` دیتابیس را
-لمس نمی‌کند ولی پروژه در حالت فعال می‌ماند). برای Supabase قطعی‌تر: یک
-cron روزانه روی جدول بزن.
-
----
-
-## ۸. برگشت
+این هم برای `web_service` و هم برای `static_site` رخ می‌دهد. پس تا وقتی
+کارت به حساب Render اضافه نشود، کد نمی‌تواند آنجا سرویس بسازد.
+کد و `deploy_render.py` آماده‌اند؛ به‌محض افزودن کارت:
 
 ```bash
-git revert HEAD && git push     # Render خودکار دوباره deploy می‌کند
+RENDER_API_KEY=rnd_... SUPABASE_URL=... SUPABASE_ANON_KEY=... python3 deploy_render.py
 ```
 
-مهاجرت‌های دیتابیس را در `space/migrations/` نگه دار و قبل از هرکدام بکاپ بگیر
-(Supabase → Database → Backups روی free فقط ۷ روز نگه می‌دارد).
+## ۳) معماری فعلی
+
+```
+مرورگر ──HTTPS──> Railway (Dockerfile, python:3.12-slim)
+                    │
+                    ├── static/index.html   (پوستهٔ ۲۱۱ کیلوبایتی)
+                    └── server.py           (stdlib، بدون وابستگی)
+                          │ Bearer <user JWT>
+                          ▼
+                    Supabase (yikweilofdiijnwcipdy)
+                      ├── Postgres + RLS   (owner = auth.uid())
+                      └── Storage bucket خصوصی `attachments` (signed URL)
+```
+
+- دیسک کانتینر موقتی است؛ همهٔ داده و پیوست‌ها در Supabase هستند.
+- سرور هیچ کلید service_role ندارد؛ همهٔ فراخوانی‌ها با JWT خودِ کاربر.
+
+## ۴) متغیرهای محیطی سرویس (روی Railway ست شده)
+
+| کلید | توضیح |
+|---|---|
+| `SUPABASE_URL` | `https://yikweilofdiijnwcipdy.supabase.co` |
+| `SUPABASE_ANON_KEY` | کلید anon — سکرت نیست، ولی در ریپو هم نیست |
+| `THC_URL_SECRET` | امضای HMAC برای `?k=` لینک فایل‌های محلی |
+| `THC_MAX_ITEMS` | `2000` |
+
+## ۵) تست‌های انجام‌شده روی نسخهٔ زنده
+
+| تست | نتیجه |
+|---|---|
+| `GET /health` | 200 · `mode: cloud` |
+| `GET /` | 200 · ۲۱۱٬۰۶۹ بایت · عنوان «فضای کاری · THE HUMAN CODE» |
+| ورود ادمین از طریق API | 200 · uid `9e021a00-…` · توکن ۹۵۰ کاراکتری |
+| ورود ادمین در مرورگر واقعی | ✅ داشبورد با دادهٔ واقعی (۳ یادداشت، ۲ سند، ۵ کار) |
+| رمز غلط | 400 (نه ۵۰۰، نه ۵۰۲) |
+| چرخهٔ نوشتن | create → read-back → soft-delete ✅ |
+| `GET /api/state` | شمارش‌های زنده از Supabase ✅ |
+
+## ۶) نکات عملیاتی
+
+- **خوابیدن:** پلن Free رِیل‌وی سرویس را بعد از ۵–۱۰ دقیقه بی‌ترافیک
+  می‌خوابانَد؛ اولین بازدید بعدی ۵–۱۵ ثانیه بیدار شدن دارد.
+- **ریت‌لیمیت ورود:** ۵ تلاش در ۳۰۰ ثانیه. برای تست پشت‌سرهم، ۵ دقیقه صبر
+  یا ری‌استارت سرویس.
+- **دیپلوی بعدی:** از پوشهٔ ریپو (که Dockerfile دارد):
+  ```bash
+  RAILWAY_TOKEN=<project-token> railway up --ci -s thc-workspace -e production
+  ```
+- **توکن‌ها:** توکن گیت‌هاب (`ghp_…`) و Render (`rnd_…`) و Railway را بعد از
+  کار Revoke کن؛ هیچ‌کدام در ریپو یا فایل‌ها نیستند.
+
+## ۷) دامنهٔ اختصاصی (اختیاری)
+
+اگر خواستی `app.thehumancode.studio` روی همین سرویس بنشیند:
+Railway → سرویس → Settings → Networking → Custom Domain → CNAME نشان‌داده‌شده
+را در DNS اضافه کن، بعد `Site URL` در Supabase را به همان تغییر بده.
