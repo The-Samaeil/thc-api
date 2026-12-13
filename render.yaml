@@ -1,0 +1,22 @@
+# Render blueprint — one free web service.
+# Free tier sleeps after 15 min idle; first visit then takes ~30-60 s.
+# Attachments live in Supabase Storage, so the ephemeral disk does not matter.
+# Before first deploy: run supabase_schema.sql against the Supabase project.
+services:
+  - type: web
+    name: thc-workspace
+    runtime: python
+    plan: free
+    buildCommand: "echo no build needed"
+    startCommand: "bash start.sh"
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: THC_URL_SECRET
+        generateValue: true
+      - key: THC_MAX_ITEMS
+        value: "2000"
+      # never set THC_SERVICE_KEY here
