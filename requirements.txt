@@ -1,0 +1,1 @@
+# pure stdlib — the server uses urllib, sqlite/json, hmac. Nothing to install.

@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "created": "2026-12-11T13:09:45+00:00",
+    "version": 1
+  },
+  "notes": [
+    {
+      "id": "782fdf4ded84",
+      "title": "The Tapping Test — what to post next",
+      "body": "Hook landed at 0.3s. 3 of 120 did the work.\n\nNext: the spotlight effect (Gilovich 2000). 46% predicted vs 23% actual — that gap is the whole reel.",
+      "tags": [
+        "content",
+        "research"
+      ],
+      "pinned": true,
+      "created": "2026-12-11T13:09:45+00:00",
+      "updated": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "629c7d2c3313",
+      "title": "Voice rules",
+      "body": "Short sentences. No 'delve'. One number per idea. End on a question, never a summary.",
+      "tags": [
+        "voice"
+      ],
+      "pinned": false,
+      "created": "2026-12-11T13:09:45+00:00",
+      "updated": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "a177e57259f9",
+      "title": "Reel 005 candidates",
+      "body": "1. Bystander effect — 5 people, none move\n2. Zeigarnik — why unfinished things itch\n3. Doorway effect — why you forget why you walked in",
+      "tags": [
+        "ideas"
+      ],
+      "pinned": false,
+      "created": "2026-12-11T13:09:45+00:00",
+      "updated": "2026-12-11T13:09:45+00:00"
+    }
+  ],
+  "docs": [
+    {
+      "id": "8493845473f8",
+      "title": "Reel 004 — shot list",
+      "body": "# Reel 004 · The Spotlight Effect\n\n| # | scene | beat |\n|---|---|---|\n| 1 | enter | rain, red coat |\n| 2 | beam | the spotlight metaphor |\n| 3 | indifferent | alone in a crowd |\n| 4 | cafe | 46% |\n| 5 | exhale | 23% |\n| 6 | walk away | credit |\n\n**Source:** Gilovich, Medvec & Savitsky (2000), JPSP 78(2), 211–222.",
+      "created": "2026-12-11T13:09:45+00:00",
+      "updated": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "ca102d81d95a",
+      "title": "Caption template",
+      "body": "1. Sensory line (what the body does)\n2. Turn: 'Here's the number.'\n3. Study + the two figures\n4. Reframe in one sentence\n5. Rate 1–7 + a question\n6. Save prompt\n7. Source + disclaimer",
+      "created": "2026-12-11T13:09:45+00:00",
+      "updated": "2026-12-11T13:09:45+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "a5900b5a4032",
+      "title": "Post Reel 004 (delivery file)",
+      "status": "in_progress",
+      "priority": "high",
+      "due": "",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "1462f6cba945",
+      "title": "Write first comment with the source link",
+      "status": "todo",
+      "priority": "high",
+      "due": "",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "0edb3ab19ff4",
+      "title": "Render Reel 005 plates (bystander effect)",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "016120b0f388",
+      "title": "Reply to every comment in the first 24h",
+      "status": "todo",
+      "priority": "medium",
+      "due": "",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "e5c6c8bd6f44",
+      "title": "Reel 003 audit — brooks-lint 80/100",
+      "status": "done",
+      "priority": "low",
+      "due": "",
+      "created": "2026-12-11T13:09:45+00:00"
+    }
+  ],
+  "databases": [
+    {
+      "id": "3737c10b8474",
+      "name": "Reels",
+      "fields": [
+        "Title",
+        "Status",
+        "Concept",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "id": "a5a3cf416715",
+          "cells": [
+            "Reel 001",
+            "posted",
+            "Memory palace",
+            "21s"
+          ]
+        },
+        {
+          "id": "c0b62c5c24c9",
+          "cells": [
+            "Reel 002",
+            "posted",
+            "Zipper test",
+            "26s"
+          ]
+        },
+        {
+          "id": "bbc8480335a5",
+          "cells": [
+            "Reel 003",
+            "posted",
+            "Tapping test",
+            "20.6s"
+          ]
+        },
+        {
+          "id": "08e089b5a308",
+          "cells": [
+            "Reel 004",
+            "ready",
+            "Spotlight effect",
+            "23.3s"
+          ]
+        },
+        {
+          "id": "8271e7824d50",
+          "cells": [
+            "Reel 005",
+            "idea",
+            "Bystander effect",
+            "—"
+          ]
+        }
+      ],
+      "updated": "2026-12-11T13:14:35+00:00"
+    },
+    {
+      "id": "d357931b8366",
+      "name": "Studies",
+      "fields": [
+        "Author",
+        "Year",
+        "Journal",
+        "Finding"
+      ],
+      "rows": [
+        {
+          "id": "4ccdd160fca6",
+          "cells": [
+            "Newton",
+            "1990",
+            "dissertation",
+            "3 of 120 listeners"
+          ]
+        },
+        {
+          "id": "0235730278f6",
+          "cells": [
+            "Gilovich et al.",
+            "2000",
+            "JPSP",
+            "46% vs 23%"
+          ]
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "1bf7ed1e1b82",
+      "name": "Gilovich, T.",
+      "role": "source",
+      "note": "Cornell — spotlight effect",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "b45392cb6726",
+      "name": "Medvec, V.",
+      "role": "source",
+      "note": "Northwestern — co-author",
+      "created": "2026-12-11T13:09:45+00:00"
+    },
+    {
+      "id": "ab6aa4019480",
+      "name": "Savitsky, K.",
+      "role": "source",
+      "note": "co-author",
+      "created": "2026-12-11T13:09:45+00:00"
+    }
+  ],
+  "deals": [],
+  "meetings": [
+    {
+      "id": "a2e3380c8a29",
+      "title": "Week 51 content review",
+      "date": "2026-12-12",
+      "attendees": "me",
+      "summary": "Ship Reel 004. Pick Reel 005 subject. Fix the hook timing on 003.",
+      "actions": [
+        "Post Reel 004",
+        "Choose 005 concept"
+      ],
+      "created": "2026-12-11T13:09:45+00:00"
+    }
+  ],
+  "trends": {
+    "keywords": [
+      "spotlight effect",
+      "psychology facts",
+      "social anxiety",
+      "cognitive bias",
+      "human behavior"
+    ],
+    "snapshot": null
+  },
+  "media": []
+}
